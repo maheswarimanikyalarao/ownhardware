@@ -17,12 +17,16 @@ namespace ownhardware {
             uint32_t num_compute_units = 0;
             uint32_t num_pes_per_cu = 0;
             uint32_t num_ddr = 0;
+            uint32_t mesh_rows = 0;
+            uint32_t mesh_columns = 0;
         public:
             explicit HardwareConfig(const std::filesystem::path& file_path);
             uint32_t getNumComputeUnits() const;
             uint32_t getNumPEsPerCU() const;
             uint32_t getTotalPES() const;
             uint32_t getNumDDR() const;
+            uint32_t getMeshRows() const;
+            uint32_t getMeshColumns() const;
 
 
     };

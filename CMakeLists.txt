@@ -44,6 +44,7 @@ configure_file(
 # OwnHardware static library
 add_library(ownhardware STATIC
     hardware/src/HardwareConfig.cpp
+    hardware/src/GraphUtils.cpp
 )
 
 find_package(yaml-cpp CONFIG REQUIRED)
@@ -58,7 +59,6 @@ target_link_libraries(ownhardware
 
 )
 
-
 # Main executable
 add_executable(ownhardware_app
 src/main.cpp
@@ -69,3 +69,13 @@ target_link_libraries(ownhardware_app
         ownhardware
 )
 
+add_executable(ownhardware_test
+    tests/hardware_test.cpp
+)
+target_link_libraries(ownhardware_test
+    PRIVATE
+        ownhardware)
+target_compile_definitions(ownhardware_test
+    PRIVATE
+        HARDWARE_CONFIG_PATH="${CMAKE_CURRENT_BINARY_DIR}/generated/hardware.yaml"
+)

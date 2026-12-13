@@ -20,6 +20,10 @@ namespace ownhardware {
                 doc["hardware"]["compute"]["processing_elements_per_cu"].as<uint32_t>();
                 num_ddr = 
                 doc["hardware"]["memory"]["ddr_count"].as<uint32_t>();
+                mesh_rows = 
+                doc["hardware"]["topology"]["rows"].as<uint32_t>();
+                mesh_columns = 
+                doc["hardware"]["topology"]["columns"].as<uint32_t>();
 
                  
 
@@ -40,6 +44,16 @@ namespace ownhardware {
                 architecture_file_path.string() +
                 ". Reason: One or more hardware parameters are zero.");
             }
+            if (mesh_rows ==0 || mesh_columns == 0){
+                throw std::runtime_error("Invalid hardware configuration in file:" +
+                architecture_file_path.string() +
+                ". Reason: Mesh dimensions cannot be zero.");
+            }
+            if (mesh_rows * mesh_columns != num_compute_units){
+                throw std::runtime_error("Invalid hardware configuration in file:" +
+                architecture_file_path.string() +
+                ". Reason: Mesh dimensions do not match the number of compute units.");
+            }
             
         } // constructor ended
     uint32_t HardwareConfig::getNumComputeUnits() const
@@ -58,4 +72,13 @@ namespace ownhardware {
     {
         return num_ddr;
     }
+    uint32_t HardwareConfig::getMeshRows() const
+    {
+        return mesh_rows;
+    }
+    uint32_t HardwareConfig::getMeshColumns() const
+    {
+        return mesh_columns;
+    }
 } // namespace ownhardware
+
