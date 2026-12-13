@@ -1,0 +1,11 @@
+hardware:
+    compute:
+        compute_units: @NUM_COMPUTE_UNITS@
+        processing_elements_per_cu: @NUM_PES_PER_CU@
+
+        memory:
+            ddr_count: @NUM_DDR@
+            cu_stream:
+                organization: shared_per_cu
+        topology:
+            type: mesh_2d
