@@ -18,7 +18,7 @@ namespace ownhardware {
             uint32_t num_pes_per_cu = 0;
             uint32_t num_ddr = 0;
         public:
-            explicit HardwareCofig(const std::filesystem::path& file_path);
+            explicit HardwareConfig(const std::filesystem::path& file_path);
             uint32_t getNumComputeUnits() const;
             uint32_t getNumPEsPerCU() const;
             uint32_t getTotalPES() const;

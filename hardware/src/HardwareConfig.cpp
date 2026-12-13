@@ -3,7 +3,7 @@
 #include <stdexcept>
 
 namespace ownhardware {
-    HardwareConfig::HardwareConfig(const std::filesystem:path& file_path)
+    HardwareConfig::HardwareConfig(const std::filesystem::path& file_path)
         : architecture_file_path(file_path)
         {
             // constructor body
